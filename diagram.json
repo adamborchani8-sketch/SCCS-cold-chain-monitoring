@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "author": "SCCS",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-ds18b20", "id": "ds1", "top": -130, "left": -230, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": -60, "left": -170, "rotate": 90, "attrs": { "value": "4700" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -130, "left": -120, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 90, "left": -240, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 180, "left": -330, "attrs": {} },
+
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -190, "left": 120, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-relay-module", "id": "rl1", "top": 100, "left": 260, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "led1", "top": 250, "left": 150, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led2", "top": 250, "left": 200, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led3", "top": 250, "left": 250, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 200, "left": 140, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 200, "left": 190, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r4", "top": 200, "left": 240, "rotate": 90, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 280, "left": 330, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+
+    ["ds1:VCC", "esp:3V3", "red", []],
+    ["ds1:GND", "esp:GND.2", "black", []],
+    ["ds1:DQ", "esp:D4", "green", []],
+    ["r1:1", "ds1:DQ", "green", []],
+    ["r1:2", "esp:3V3", "red", []],
+
+    ["dht1:VCC", "esp:3V3", "red", []],
+    ["dht1:GND", "esp:GND.2", "black", []],
+    ["dht1:SDA", "esp:D15", "orange", []],
+
+    ["sw1:1", "esp:GND.1", "black", []],
+    ["sw1:2", "esp:D27", "purple", []],
+
+    ["ldr1:VCC", "esp:3V3", "red", []],
+    ["ldr1:GND", "esp:GND.1", "black", []],
+    ["ldr1:AO", "esp:D34", "yellow", []],
+
+    ["lcd1:GND", "esp:GND.2", "black", []],
+    ["lcd1:VCC", "esp:VIN", "red", []],
+    ["lcd1:SDA", "esp:D21", "blue", []],
+    ["lcd1:SCL", "esp:D22", "gold", []],
+
+    ["rl1:VCC", "esp:3V3", "red", []],
+    ["rl1:GND", "esp:GND.2", "black", []],
+    ["rl1:IN", "esp:D26", "cyan", []],
+
+    ["esp:D25", "r2:1", "blue", []],
+    ["r2:2", "led1:A", "blue", []],
+    ["led1:C", "esp:GND.2", "black", []],
+
+    ["esp:D32", "r3:1", "green", []],
+    ["r3:2", "led2:A", "green", []],
+    ["led2:C", "esp:GND.2", "black", []],
+
+    ["esp:D33", "r4:1", "red", []],
+    ["r4:2", "led3:A", "red", []],
+    ["led3:C", "esp:GND.2", "black", []],
+
+    ["esp:D18", "bz1:2", "orange", []],
+    ["bz1:1", "esp:GND.2", "black", []]
+  ],
+  "dependencies": {}
+}
